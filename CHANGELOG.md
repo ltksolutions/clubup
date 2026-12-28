@@ -9,6 +9,7 @@ Formát vychádza z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) a p
 ### Security — 2026-12-28
 
 - **Next.js 15.5.18 → 15.5.31 a `sharp` 0.34.5 → 0.35.6** — bezpečnostná aktualizácia pre `src/apps/app`, `src/apps/admin` a `src/apps/doc`. Bez zmeny správania.
+- **Ovládač MongoDB 6.21.0 → 7.10.1** — bezpečnostná aktualizácia v `src/packages/db`, spolu s `mongodb-memory-server` 10.4.3 → 12.1.0. Bez zmeny kódu.
 
 ### Added — 2026-12-27
 
