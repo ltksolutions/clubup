@@ -6,6 +6,10 @@ Formát vychádza z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) a p
 
 ## [Unreleased]
 
+### Added — 2026-12-27
+
+- **Dependabot** (`.github/dependabot.yml`) — pripravuje PR s aktualizáciami: menšie verzie raz týždenne spolu, veľké zvlášť, GitHub Actions raz mesačne. Nič sa nezlučuje samo.
+
 ### Fixed — 2026-05-10 (sedenie 5 — oprava GitHub URL)
 
 #### Konzistentné GitHub URL naprieč repom
