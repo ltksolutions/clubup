@@ -3,7 +3,7 @@
 
 import { ObjectId, type ClientSession } from 'mongodb';
 
-import { getDb } from '../client.js';
+import { getDb, sessionOptions } from '../client.js';
 
 import { AuditEntrySchema, type AuditEntry, type AuditTarget } from './schema.js';
 
@@ -40,7 +40,7 @@ export async function recordAudit(
   });
 
   const db = await getDb();
-  await db.collection(COLLECTION).insertOne(entry, { session: opts.session });
+  await db.collection(COLLECTION).insertOne(entry, sessionOptions(opts.session));
   return entry;
 }
 
@@ -53,7 +53,7 @@ export async function listAuditForTarget(
     .collection(COLLECTION)
     .find(
       { 'target.type': target.type, 'target.id': target.id },
-      { session: opts.session }
+      sessionOptions(opts.session)
     )
     .sort({ timestamp: -1 })
     .limit(opts.limit ?? 100)

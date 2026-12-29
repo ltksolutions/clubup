@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025 Ján Letko / LTK Solutions s.r.o.
 // SPDX-License-Identifier: EUPL-1.2
 
-import { Button } from '@clubup/ui/button';
+import { buttonVariants } from '@clubup/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@clubup/ui/card';
 
 /**
@@ -39,9 +39,9 @@ export default function HomePage() {
             <p className="mb-4 text-[var(--text-muted)]">
               Verejná stránka projektu, osnova kurzu, partneri a kontakt.
             </p>
-            <Button asChild={false} onClick={() => (window.location.href = 'https://clubup.sk')}>
+            <a className={buttonVariants()} href="https://clubup.sk">
               Otvoriť clubup.sk
-            </Button>
+            </a>
           </CardContent>
         </Card>
 
@@ -53,15 +53,12 @@ export default function HomePage() {
             <p className="mb-4 text-[var(--text-muted)]">
               Architektúra, doménový model, REST API, ADR, kurikulum a operations.
             </p>
-            <Button
-              variant="outline"
-              onClick={() =>
-                (window.location.href =
-                  'https://github.com/ltksolutions/clubup/tree/main/docs')
-              }
+            <a
+              className={buttonVariants({ variant: 'outline' })}
+              href="https://github.com/ltksolutions/clubup/tree/main/docs"
             >
               GitHub /docs
-            </Button>
+            </a>
           </CardContent>
         </Card>
       </section>
