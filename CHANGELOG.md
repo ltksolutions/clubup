@@ -8,6 +8,7 @@ Formát vychádza z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) a p
 
 ### Security — 2026-12-29
 
+- **Nepriame závislosti** — spoločná bezpečnostná aktualizácia v rámci povolených rozsahov: `cross-spawn` 7.1.2, `brace-expansion` 1.1.22 a 5.1.6, `postcss` 8.5.35, `nanoid` 3.3.20, `js-yaml` 4.3.3, `dompurify` 3.5.2, `mermaid` 11.17.2, `es-toolkit` 1.54.0, `parse5` 8.1.1, `source-map-js` 1.3.0 a `turbo` 2.11.18. Nové pravidlo `overrides` pre `postcss`, lebo Next.js ho má zapísaný presnou verziou. Bez zmeny kódu.
 - **`@xmldom/xmldom` 0.9.10 → 0.9.12 (`speech-rule-engine` 4.1.4 → 4.1.6)** — bezpečnostná aktualizácia nepriamej závislosti v `src/apps/doc`. Bez zmeny kódu; ostatné aplikácie balík nepoužívajú.
 - **`next-auth` 5.0.0-beta.25 → 5.0.0-beta.32 (`@auth/core` 0.37.2 → 0.41.3)** — bezpečnostná aktualizácia v `src/packages/auth`, `src/apps/app` a `src/apps/admin`. Bez zmeny kódu.
 
