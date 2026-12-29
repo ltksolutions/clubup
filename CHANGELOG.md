@@ -6,6 +6,10 @@ Formát vychádza z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) a p
 
 ## [Unreleased]
 
+### Security — 2026-12-29
+
+- **`next-auth` 5.0.0-beta.25 → 5.0.0-beta.32 (`@auth/core` 0.37.2 → 0.41.3)** — bezpečnostná aktualizácia v `src/packages/auth`, `src/apps/app` a `src/apps/admin`. Bez zmeny kódu.
+
 ### Security — 2026-12-28
 
 - **Next.js 15.5.18 → 15.5.31 a `sharp` 0.34.5 → 0.35.6** — bezpečnostná aktualizácia pre `src/apps/app`, `src/apps/admin` a `src/apps/doc`. Bez zmeny správania.
