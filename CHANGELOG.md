@@ -8,6 +8,7 @@ Formát vychádza z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) a p
 
 ### Security — 2026-12-29
 
+- **`@xmldom/xmldom` 0.9.10 → 0.9.12 (`speech-rule-engine` 4.1.4 → 4.1.6)** — bezpečnostná aktualizácia nepriamej závislosti v `src/apps/doc`. Bez zmeny kódu; ostatné aplikácie balík nepoužívajú.
 - **`next-auth` 5.0.0-beta.25 → 5.0.0-beta.32 (`@auth/core` 0.37.2 → 0.41.3)** — bezpečnostná aktualizácia v `src/packages/auth`, `src/apps/app` a `src/apps/admin`. Bez zmeny kódu.
 
 ### Security — 2026-12-28
