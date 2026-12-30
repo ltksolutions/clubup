@@ -6,6 +6,14 @@ Formát vychádza z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) a p
 
 ## [Unreleased]
 
+### Security — 2026-12-30
+
+- **Vitest 2 → 4.1.12 a Vite 5 → 8.4.6** — aktualizácia testovacích nástrojov v `src/packages/auth` a `src/packages/db`. V produkcii nebežia.
+
+### Added — 2026-12-30
+
+- **Prvé testy** — roly, oprávnenia, ochrana prístupu a mapovanie profilu v `src/packages/auth`, chyby a voľby spojenia v `src/packages/db`. Príkaz `npm test` už nekončí chybou.
+
 ### Fixed — 2026-12-30
 
 - **Nefunkčné odkazy v dokumentácii** — `src/apps/doc/scripts/mirror-content.mjs` prepisuje relatívne odkazy na absolútne adresy; odkazy z úvodných stránok sekcií dovtedy viedli na neexistujúce stránky. Súbory mimo `docs/` smerujú na GitHub a „Upraviť túto stránku“ na pôvodný súbor.
