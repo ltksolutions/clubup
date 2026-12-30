@@ -49,7 +49,7 @@ export const AuditEntrySchema = z.object({
   target: AuditTargetSchema,
 
   /** Free-form context. Should NOT include PII; reference IDs only. */
-  context: z.record(z.unknown()).optional(),
+  context: z.record(z.string(), z.unknown()).optional(),
 
   /** When the action happened. */
   timestamp: z.date(),

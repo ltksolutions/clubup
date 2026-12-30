@@ -8,11 +8,12 @@ Formát vychádza z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) a p
 
 ### Security — 2026-12-30
 
+- **Zod 3 → 4.6.7** — kontrola údajov v `src/packages/db`, `app` a `admin`. Dokumentačný web ostáva na staršej kópii Zodu, ktorú si nesie Nextra 4.5.0; s 4.6.1 sa stále nedá zostaviť (ADR-0009).
 - **Vitest 2 → 4.1.12 a Vite 5 → 8.4.6** — aktualizácia testovacích nástrojov v `src/packages/auth` a `src/packages/db`. V produkcii nebežia.
 
 ### Added — 2026-12-30
 
-- **Prvé testy** — roly, oprávnenia, ochrana prístupu a mapovanie profilu v `src/packages/auth`, chyby a voľby spojenia v `src/packages/db`. Príkaz `npm test` už nekončí chybou.
+- **Prvé testy** — roly, oprávnenia, ochrana prístupu a mapovanie profilu v `src/packages/auth`, chyby, voľby spojenia a schémy údajov v `src/packages/db`. Príkaz `npm test` už nekončí chybou.
 
 ### Fixed — 2026-12-30
 
