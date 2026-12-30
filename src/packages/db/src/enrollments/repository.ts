@@ -3,7 +3,7 @@
 
 import { type ClientSession, type ObjectId } from 'mongodb';
 
-import { getDb } from '../client.js';
+import { getDb, sessionOptions } from '../client.js';
 
 import { EnrollmentSchema, type Enrollment } from './schema.js';
 
@@ -16,7 +16,7 @@ export async function findActiveEnrollment(
   const db = await getDb();
   const doc = await db.collection(COLLECTION).findOne(
     { studentId: args.studentId, courseId: args.courseId, state: 'active' },
-    { session: opts.session }
+    sessionOptions(opts.session)
   );
   if (!doc) return null;
   return EnrollmentSchema.parse(doc);
@@ -32,7 +32,7 @@ export async function listEnrollmentsForStudent(
     : { studentId, state: 'active' as const };
   const docs = await db
     .collection(COLLECTION)
-    .find(filter, { session: opts.session })
+    .find(filter, sessionOptions(opts.session))
     .sort({ createdAt: -1 })
     .toArray();
   return docs.map((d) => EnrollmentSchema.parse(d));
@@ -45,7 +45,7 @@ export async function listEnrollmentsForCourse(
   const db = await getDb();
   const docs = await db
     .collection(COLLECTION)
-    .find({ courseId }, { session: opts.session })
+    .find({ courseId }, sessionOptions(opts.session))
     .sort({ createdAt: -1 })
     .limit(opts.limit ?? 100)
     .toArray();

@@ -9,7 +9,7 @@
  * - Throw these instead of generic `Error`; route handlers map them to HTTP status.
  */
 
-export class DomainError extends Error {
+export abstract class DomainError extends Error {
   abstract code: string;
   constructor(message: string) {
     super(message);

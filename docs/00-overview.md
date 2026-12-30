@@ -137,7 +137,7 @@ docs/
 | **Frontend developer** | [`architecture/frontend.md`](architecture/frontend.md) → `src/apps/app/README.md` |
 | **DevOps** | [`operations/deployment.md`](operations/deployment.md) |
 | **Lektor / obsahový manažér** | [`curriculum/`](curriculum/) |
-| **Marketing** | [`../website/README.md`](../website/README.md) |
+| **Marketing** | [`../website/`](../website/) |
 | **DPO / GDPR** | [`operations/gdpr.md`](operations/gdpr.md) |
 
 ## 8. Ďalšie čítanie

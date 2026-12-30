@@ -60,6 +60,16 @@ export async function withTransaction<T>(
 }
 
 /**
+ * Driver options for an optional session.
+ *
+ * With `exactOptionalPropertyTypes` the driver does not accept
+ * `session: undefined`, so the key is left out when there is no session.
+ */
+export function sessionOptions(session?: ClientSession): { session?: ClientSession } {
+  return session ? { session } : {};
+}
+
+/**
  * Close the Mongo connection. Used in tests and graceful shutdown.
  */
 export async function closeDb(): Promise<void> {

@@ -10,7 +10,7 @@
  *
  *   1. Reads every .md and .mdx file from /docs
  *   2. Writes a corresponding .mdx file under content/
- *   3. Rewrites relative links from "*.md" → "" (Nextra route style)
+ *   3. Rewrites relative links to absolute routes, files outside /docs to GitHub
  *   4. Sanitizes Markdown patterns that are valid in Markdown but break MDX
  *      (HTML comments, type generics like Record<string, T> outside code,
  *      and stray <Something tokens that look like JSX openings).
@@ -40,6 +40,8 @@ const repoRoot = path.resolve(__dirname, '..', '..', '..', '..');
 const sourceDir = path.join(repoRoot, 'docs');
 const targetDir = path.join(__dirname, '..', 'content');
 const assetsDir = path.join(__dirname, '..', 'public', 'docs-assets');
+
+const repositoryUrl = 'https://github.com/ltksolutions/clubup';
 
 // Files we deliberately skip — templates, READMEs that would clash with
 // folder index pages, etc.
@@ -73,42 +75,51 @@ async function* walk(dir, rel = '') {
 }
 
 /**
- * Rewrite Markdown internal links so they work as Nextra routes.
+ * Rewrite relative Markdown links to absolute URLs.
  *
- *   [link](../foo.md)       → [link](../foo)
- *   [link](./bar/baz.md)    → [link](./bar/baz)
- *   [link](../../baz.md#h)  → [link](../../baz#h)
- *   [link](./openapi.yaml)  → [link](/docs-assets/<dir>/openapi.yaml)
+ *   docs/domain/README.md: [x](order.md)          → /domain/order
+ *   docs/api/orders.md:    [x](../domain/README.md#h) → /domain#h
+ *   docs/00-overview.md:   [x](payments/)         → /payments
+ *   docs/api/README.md:    [x](openapi.yaml)      → /docs-assets/api/openapi.yaml
+ *   docs/00-overview.md:   [x](../ROADMAP.md)     → GitHub (not part of the site)
  *
- * External URLs (http*, mailto:) are left alone. Asset references (yaml,
- * json, png, ...) get rewritten to absolute /docs-assets/ URLs because
- * those files end up under public/docs-assets/, not as Nextra pages.
+ * Links must be absolute: a folder README is served at /<folder> without
+ * a trailing slash, so the browser would resolve `order` to /order there.
  *
- * `relDir` is the directory of the current file *relative to docs/* (e.g.
- * "api" for docs/api/README.md, or "" for docs/00-overview.md). Needed to
- * resolve relative asset paths to absolute /docs-assets/ URLs.
+ * External URLs, anchors and already absolute paths are left alone.
+ *
+ * `relDir` is the directory of the current file relative to docs/
+ * ("api" for docs/api/README.md, "" for docs/00-overview.md).
  */
 function rewriteLinks(content, relDir) {
-  return content.replace(/\]\(([^)]+)\)/g, (match, url) => {
-    if (/^(https?:|mailto:|tel:|#|\/)/i.test(url)) return match;
+  return content.replace(/\]\(([^)\s]+)\)/g, (match, url) => {
+    if (/^([a-z][a-z\d+.-]*:|#|\/)/i.test(url)) return match;
 
     // Split URL from anchor / query for clean rewriting.
-    const hashIdx = url.search(/[#?]/);
-    const pathPart = hashIdx === -1 ? url : url.slice(0, hashIdx);
-    const suffix = hashIdx === -1 ? '' : url.slice(hashIdx);
-    const ext = path.extname(pathPart).toLowerCase();
+    const suffixIdx = url.search(/[#?]/);
+    const pathPart = suffixIdx === -1 ? url : url.slice(0, suffixIdx);
+    const suffix = suffixIdx === -1 ? '' : url.slice(suffixIdx);
+    const ext = path.posix.extname(pathPart).toLowerCase();
+    const isMarkdown = ext === '.md' || ext === '.mdx';
+    const isFolder = pathPart.endsWith('/');
+    const target = path.posix.join(relDir, pathPart);
 
-    if (ext === '.md' || ext === '.mdx') {
-      // Markdown link — strip extension, leave the rest.
-      return `](${pathPart.replace(/\.mdx?$/, '')}${suffix})`;
+    // Outside docs/ or deliberately not published — point to the repository.
+    if (target.startsWith('../') || skip.has(target)) {
+      const repoPath = path.posix.join('docs', target);
+      return `](${repositoryUrl}/${isFolder ? 'tree' : 'blob'}/main/${repoPath}${suffix})`;
     }
 
     if (nonMarkdownAssetExtensions.has(ext)) {
-      // Asset reference — resolve to absolute /docs-assets/... path.
-      // Use POSIX joins so the URL stays forward-slash even on Windows.
-      const base = relDir ? `/${relDir}/` : '/';
-      const resolved = path.posix.normalize(path.posix.join(base, pathPart));
-      return `](/docs-assets${resolved}${suffix})`;
+      return `](/docs-assets/${target}${suffix})`;
+    }
+
+    if (isMarkdown || isFolder) {
+      const route = target
+        .replace(/\.mdx?$/, '')
+        .replace(/(^|\/)README$/i, '')
+        .replace(/\/$/, '');
+      return `](/${route}${suffix})`;
     }
 
     return match;

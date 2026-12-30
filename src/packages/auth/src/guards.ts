@@ -9,7 +9,7 @@ import type { Role } from './rbac.js';
 /**
  * Minimal session shape this package needs.
  *
- * The actual Auth.js Session type is augmented in app code (apps/*/auth.ts).
+ * The actual Auth.js Session type is augmented in app code (`auth.ts` of each app).
  * Here we accept any object that exposes the user identity and roles —
  * keeps this package decoupled from a particular app's NextAuth augmentation.
  */

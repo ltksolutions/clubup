@@ -80,12 +80,12 @@ export function buildAuthConfig(input: AuthConfigInput): NextAuthConfig {
       },
       async session({ session, token }) {
         if (session.user) {
-          (session.user as { sportupPersonId?: string }).sportupPersonId =
+          (session.user as { sportupPersonId?: string | undefined }).sportupPersonId =
             (token as { sportupPersonId?: string }).sportupPersonId;
           (session.user as { roles?: Role[] }).roles =
             ((token as { roles?: Role[] }).roles) ?? [];
         }
-        (session as { accessToken?: string }).accessToken =
+        (session as { accessToken?: string | undefined }).accessToken =
           (token as { accessToken?: string }).accessToken;
         return session;
       },

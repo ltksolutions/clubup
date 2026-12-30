@@ -3,7 +3,7 @@
 
 import { type ClientSession, type ObjectId } from 'mongodb';
 
-import { getDb } from '../client.js';
+import { getDb, sessionOptions } from '../client.js';
 import { NotFound } from '../errors.js';
 
 import { CourseSchema, type Course } from './schema.js';
@@ -17,7 +17,7 @@ export async function findCourseById(
   const db = await getDb();
   const doc = await db
     .collection(COLLECTION)
-    .findOne({ _id: id }, { session: opts.session });
+    .findOne({ _id: id }, sessionOptions(opts.session));
   if (!doc) return null;
   return CourseSchema.parse(doc);
 }
@@ -34,7 +34,7 @@ export async function findCourseBySlug(
   // Pick the latest version when multiple exist.
   const doc = await db
     .collection(COLLECTION)
-    .find(filter, { session: opts.session })
+    .find(filter, sessionOptions(opts.session))
     .sort({ version: -1 })
     .limit(1)
     .next();
@@ -49,7 +49,7 @@ export async function listPublishedCourses(
   const db = await getDb();
   const docs = await db
     .collection(COLLECTION)
-    .find({ state: 'published' }, { session: opts.session })
+    .find({ state: 'published' }, sessionOptions(opts.session))
     .sort({ publishedAt: -1 })
     .limit(opts.limit ?? 50)
     .toArray();
