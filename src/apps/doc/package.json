@@ -29,7 +29,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "pagefind": "1.5.2",
-    "typescript": "^5.6.3"
+    "typescript": "^7.0.2"
   },
   "optionalDependencies": {
     "@napi-rs/simple-git-linux-x64-gnu": "0.1.22",
